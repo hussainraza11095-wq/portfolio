@@ -1,397 +1,83 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Syed Hussain Raza Rizvi | Portfolio</title>
-
-<style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    scroll-behavior: smooth;
-}
-
-body {
-    font-family: Arial, sans-serif;
-    background: #07111f;
-    color: white;
-    line-height: 1.7;
-}
-
-header {
-    background: #0d1b2d;
-    padding: 20px 8%;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    position: sticky;
-    top: 0;
-}
-
-.logo {
-    font-size: 25px;
-    color: #5eead4;
-    font-weight: bold;
-}
-
-nav a {
-    color: white;
-    text-decoration: none;
-    margin-left: 20px;
-}
-
-nav a:hover {
-    color: #5eead4;
-}
-
-.hero {
-    min-height: 90vh;
-    display: flex;
-    align-items: center;
-    justify-content: space-around;
-    padding: 50px 8%;
-    gap: 40px;
-}
-
-.hero-content {
-    max-width: 600px;
-}
-
-.hero h1 {
-    font-size: 48px;
-    line-height: 1.2;
-}
-
-.hero h1 span {
-    color: #5eead4;
-}
-
-.hero p {
-    color: #b5c5d8;
-    margin: 20px 0;
-}
-
-.profile-img {
-    width: 300px;
-    height: 380px;
-    object-fit: cover;
-    object-position: center 30%;
-    border-radius: 25px;
-    border: 3px solid #5eead4;
-    box-shadow: 0 0 30px #5eead455;
-}
-
-.btn {
-    display: inline-block;
-    background: #5eead4;
-    color: #07111f;
-    padding: 12px 25px;
-    border-radius: 30px;
-    text-decoration: none;
-    font-weight: bold;
-    margin-top: 15px;
-}
-
-.btn:hover {
-    background: #60a5fa;
-}
-
-section {
-    padding: 75px 8%;
-}
-
-.section-title {
-    font-size: 35px;
-    color: #5eead4;
-    margin-bottom: 25px;
-    text-align: center;
-}
-
-.about {
-    background: #0d1b2d;
-    text-align: center;
-}
-
-.about p {
-    max-width: 750px;
-    margin: auto;
-    color: #b5c5d8;
-}
-
-.cards {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 20px;
-}
-
-.card {
-    background: #10243a;
-    padding: 25px;
-    border-radius: 15px;
-    border: 1px solid #29415a;
-    transition: 0.3s;
-}
-
-.card:hover {
-    transform: translateY(-8px);
-    border-color: #5eead4;
-}
-
-.card h3 {
-    color: #5eead4;
-    margin-bottom: 12px;
-}
-
-.card p {
-    color: #b5c5d8;
-}
-
-.skills {
-    text-align: center;
-}
-
-.skill {
-    display: inline-block;
-    background: #10243a;
-    border: 1px solid #5eead4;
-    color: #5eead4;
-    padding: 10px 22px;
-    border-radius: 25px;
-    margin: 10px;
-}
-
-.education {
-    background: #0d1b2d;
-}
-
-.contact {
-    text-align: center;
-}
-
-.contact p {
-    color: #b5c5d8;
-    margin: 15px;
-}
-
-footer {
-    text-align: center;
-    padding: 25px;
-    background: #0d1b2d;
-    color: #b5c5d8;
-}
-
-@media(max-width: 768px) {
-    .hero {
-        flex-direction: column-reverse;
-        text-align: center;
-    }
-
-    .hero h1 {
-        font-size: 36px;
-    }
-
-    .profile-img {
-        width: 240px;
-        height: 300px;
-    }
-
-    .cards {
-        grid-template-columns: 1fr;
-    }
-
-    header {
-        flex-direction: column;
-        gap: 12px;
-    }
-
-    nav a {
-        margin: 5px;
-        font-size: 14px;
-    }
-}
-</style>
-</head>
-
-<body>
-
-<header>
-    <div class="logo">Hussain Raza.</div>
-
-    <nav>
-        <a href="#home">Home</a>
-        <a href="#about">About</a>
-        <a href="#skills">Skills</a>
-        <a href="#education">Education</a>
-        <a href="#contact">Contact</a>
-    </nav>
-</header>
-
-<!-- HOME SECTION -->
-<section class="hero" id="home">
-
-    <div class="hero-content">
-        <h1>
-            Hello, I'm <br>
-            <span>Syed Hussain Raza Rizvi</span>
-        </h1>
-
-        <p>
-            Aspiring AI Designer and Web Developer.
-            I am passionate about technology, creativity,
-            fitness, boxing and pets lover.
-        </p>
-
-        <a href="#about" class="btn">Explore My Portfolio</a>
-    </div>
-
-    <img src="WhatsApp Image 2026-11-11 at 3.26.02 PM.jpeg"
-         alt="Syed Hussain Raza Rizvi"
-         class="profile-img">
-
-</section>
-
-<!-- ABOUT SECTION -->
-<section class="about" id="about">
-
-    <h2 class="section-title">About Me</h2>
-
-    <p>
-        My name is Syed Hussain Raza Rizvi.
-        I am a student and aspiring AI & Web Designer.
-        I have learned HTML, CSS and JavaScript.
-        I enjoy learning new technologies and improving
-        my creative skills. I am also a pet lover,
-        bodybuilder and boxing enthusiast.
-    </p>
-
-</section>
-
-<!-- SKILLS SECTION -->
-<section id="skills">
-
-    <h2 class="section-title">My Skills</h2>
-
-    <div class="skills">
-        <span class="skill">HTML</span>
-        <span class="skill">CSS</span>
-        <span class="skill">JavaScript</span>
-        <span class="skill">AI Design</span>
-        <span class="skill">Creative Thinking</span>
-        <span class="skill">Pet Care</span>
-        <span class="skill">Fitness</span>
-        <span class="skill">Boxing</span>
-    </div>
-
-</section>
-
-<!-- EDUCATION SECTION -->
-<section class="education" id="education">
-
-    <h2 class="section-title">My Education</h2>
-
-    <div class="cards">
-
-        <div class="card">
-            <h3>Garrison</h3>
-            <p>
-                Completed my education from
-                Prep to Matriculation from Fbise Garrison School.
-            </p>
-        </div>
-
-        <div class="card">
-            <h3>First Year</h3>
-            <p>
-                Currently studying in First Year
-                from Brewery Degree College.
-            </p>
-        </div>
-
-        <div class="card">
-            <h3>Future Goals</h3>
-            <p>
-                Improving my skills in web development,
-                artificial intelligence and digital design.
-            </p>
-        </div>
-
-    </div>
-
-</section>
-
-<!-- HOBBIES SECTION -->
-<section id="hobbies">
-
-    <h2 class="section-title">My Hobbies</h2>
-
-    <div class="cards">
-
-        <div class="card">
-            <h3>🐾 Pet Lover</h3>
-            <p>
-                I love animals and enjoy taking care
-                of pets.
-            </p>
-        </div>
-
-        <div class="card">
-            <h3>💪 Bodybuilding</h3>
-            <p>
-                Fitness and bodybuilding are among
-                my favourite interests.
-            </p>
-        </div>
-
-        <div class="card">
-            <h3>🥊 Boxing</h3>
-            <p>
-                I enjoy boxing and developing
-                discipline and confidence.
-            </p>
-        </div>
-
-    </div>
-
-</section>
-
-<!-- CONTACT SECTION -->
-<section class="contact" id="contact">
-
-    <h2 class="section-title">Contact Me</h2>
-
-    <p>
-        Thank you for visiting my portfolio!
-        Let's connect and share creative ideas.
-    </p>
-
-    <a href="mailto:your.email@example.com"
-       class="btn">
-       Email Me
-    </a>
-
-</section>
-
-<footer>
-    <p>
-        © <span id="year"></span>
-        Syed Hussain Raza Rizvi.
-        All Rights Reserved.
-    </p>
-</footer>
-
-<script>
-    document.getElementById("year").textContent =
-        new Date().getFullYear();
-
-    // Smooth scrolling
-    document.querySelectorAll('nav a').forEach(link => {
-        link.addEventListener('click', function() {
-            console.log("Navigation clicked!");
-        });
-    });
-</script>
-
-</body>
-</html> 
+Create a modern, professional, fully responsive personal portfolio website for Syed Hussain Raza Rizvi, an aspiring AI Designer and Web Developer.
+
+Use the uploaded portfolio PDF as the main reference. Preserve its content, sections, personal information, projects, and overall identity.
+
+Design Requirements
+
+- Dark navy/black background.
+- Neon turquoise and cyan accent colors.
+- Modern typography and clean layouts.
+- Glowing buttons and subtle hover animations.
+- Rounded project cards with elegant borders.
+- Professional, futuristic appearance.
+- Fully responsive on mobile, tablet, and desktop.
+
+Website Sections
+
+1. Home
+
+- Name: Syed Hussain Raza Rizvi.
+- Introduction: Aspiring AI Designer and Web Developer.
+- Short description about technology, creativity, fitness, boxing, and pets.
+- Profile picture on the right.
+- Explore My Portfolio button.
+
+2. About Me
+Introduce me as a student and aspiring AI and Web Designer who has learned HTML, CSS, and JavaScript and enjoys learning new technologies and improving creative skills.
+
+3. My Skills
+Display attractive skill badges:
+
+- HTML
+- CSS
+- JavaScript
+- AI Design
+- Creative Thinking
+- Pet Care
+- Fitness
+- Boxing
+
+4. My Projects
+
+Include these two projects:
+
+- SoleX – Shoes Portfolio: A modern, responsive footwear website featuring a premium hero section, shoe collection, brand story, and contact form.
+- Flip Card Login & Signup: An interactive login and signup interface with flipping card animation, form validation, and demo feedback messages.
+
+Show project screenshots, descriptions, technology badges, and View Project buttons.
+
+5. My Education
+
+- Garrison School: Completed education from Prep to Matriculation (FBISE).
+- First Year: Currently studying at Brewery Degree College.
+- Future Goals: Improving skills in web development, artificial intelligence, and digital design.
+
+6. My Hobbies
+
+- Pet Lover
+- Bodybuilding
+- Boxing
+
+Use attractive icons and professional cards.
+
+7. Contact Me
+Include a friendly message and an Email Me button.
+
+8. Footer
+Display:
+© 2026 Syed Hussain Raza Rizvi. All Rights Reserved.
+
+Technical Requirements
+
+- Use HTML5, CSS3, and JavaScript.
+- Write clean, organized, maintainable code.
+- Make the website fully responsive.
+- Add smooth scrolling and navigation.
+- Add interactive hover effects and animations.
+- Ensure all buttons and navigation links work.
+- Use reusable CSS components.
+- Optimize performance and accessibility.
+
+Final Goal
+
+Create a premium-looking personal portfolio that presents me as a creative, ambitious, and professional future AI Designer and Web Developer. The website should look impressive, modern, elegant, and visually polished while keeping the original information from my PDF accurate.
