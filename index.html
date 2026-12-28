@@ -1,83 +1,659 @@
-Create a modern, professional, fully responsive personal portfolio website for Syed Hussain Raza Rizvi, an aspiring AI Designer and Web Developer.
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Portfolio of Syed Hussain Raza Rizvi">
+  <title>Syed Hussain Raza Rizvi | Portfolio</title>
 
-Use the uploaded portfolio PDF as the main reference. Preserve its content, sections, personal information, projects, and overall identity.
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
 
-Design Requirements
+    :root {
+      --bg: #07111f;
+      --surface: #0e1c2c;
+      --card: #10263a;
+      --text: #edf5fb;
+      --muted: #a9b8c8;
+      --accent: #55e6d2;
+    }
 
-- Dark navy/black background.
-- Neon turquoise and cyan accent colors.
-- Modern typography and clean layouts.
-- Glowing buttons and subtle hover animations.
-- Rounded project cards with elegant borders.
-- Professional, futuristic appearance.
-- Fully responsive on mobile, tablet, and desktop.
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: Arial, sans-serif;
+      line-height: 1.7;
+    }
 
-Website Sections
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
 
-1. Home
+    .container {
+      width: 90%;
+      max-width: 1100px;
+      margin: auto;
+    }
 
-- Name: Syed Hussain Raza Rizvi.
-- Introduction: Aspiring AI Designer and Web Developer.
-- Short description about technology, creativity, fitness, boxing, and pets.
-- Profile picture on the right.
-- Explore My Portfolio button.
+    /* NAVBAR */
 
-2. About Me
-Introduce me as a student and aspiring AI and Web Designer who has learned HTML, CSS, and JavaScript and enjoys learning new technologies and improving creative skills.
+    header {
+      background: var(--surface);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
 
-3. My Skills
-Display attractive skill badges:
+    nav {
+      min-height: 75px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
 
-- HTML
-- CSS
-- JavaScript
-- AI Design
-- Creative Thinking
-- Pet Care
-- Fitness
-- Boxing
+    .logo {
+      color: var(--accent);
+      font-size: 25px;
+      font-weight: bold;
+    }
 
-4. My Projects
+    .nav-links {
+      display: flex;
+      gap: 25px;
+      list-style: none;
+    }
 
-Include these two projects:
+    .nav-links a:hover {
+      color: var(--accent);
+    }
 
-- SoleX – Shoes Portfolio: A modern, responsive footwear website featuring a premium hero section, shoe collection, brand story, and contact form.
-- Flip Card Login & Signup: An interactive login and signup interface with flipping card animation, form validation, and demo feedback messages.
+    .menu-toggle {
+      display: none;
+      background: transparent;
+      border: 1px solid var(--accent);
+      color: var(--accent);
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 20px;
+    }
 
-Show project screenshots, descriptions, technology badges, and View Project buttons.
+    /* BUTTON */
 
-5. My Education
+    .btn {
+      display: inline-block;
+      background: var(--accent);
+      color: #07111f;
+      padding: 12px 25px;
+      border-radius: 30px;
+      font-weight: bold;
+      margin-top: 25px;
+      transition: .3s;
+    }
 
-- Garrison School: Completed education from Prep to Matriculation (FBISE).
-- First Year: Currently studying at Brewery Degree College.
-- Future Goals: Improving skills in web development, artificial intelligence, and digital design.
+    .btn:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 0 20px rgba(85,230,210,.4);
+    }
 
-6. My Hobbies
+    /* HERO */
 
-- Pet Lover
-- Bodybuilding
-- Boxing
+    .hero {
+      min-height: 650px;
+      display: flex;
+      align-items: center;
+      padding: 80px 0;
+    }
 
-Use attractive icons and professional cards.
+    .hero-content {
+      display: grid;
+      grid-template-columns: 1.3fr .7fr;
+      align-items: center;
+      gap: 50px;
+    }
 
-7. Contact Me
-Include a friendly message and an Email Me button.
+    .hero h1 {
+      font-size: clamp(35px, 6vw, 65px);
+      line-height: 1.2;
+      margin: 15px 0;
+    }
 
-8. Footer
-Display:
-© 2026 Syed Hussain Raza Rizvi. All Rights Reserved.
+    .hero h1 span {
+      color: var(--accent);
+    }
 
-Technical Requirements
+    .hero p {
+      color: var(--muted);
+      font-size: 17px;
+    }
 
-- Use HTML5, CSS3, and JavaScript.
-- Write clean, organized, maintainable code.
-- Make the website fully responsive.
-- Add smooth scrolling and navigation.
-- Add interactive hover effects and animations.
-- Ensure all buttons and navigation links work.
-- Use reusable CSS components.
-- Optimize performance and accessibility.
+    .profile {
+      width: 220px;
+      height: 330px;
+      border: 3px solid var(--accent);
+      border-radius: 30px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      color: var(--muted);
+      justify-self: center;
+      box-shadow: 0 0 30px rgba(85,230,210,.2);
+      background: var(--card);
+      padding: 15px;
+    }
 
-Final Goal
+    /* GENERAL SECTIONS */
 
-Create a premium-looking personal portfolio that presents me as a creative, ambitious, and professional future AI Designer and Web Developer. The website should look impressive, modern, elegant, and visually polished while keeping the original information from my PDF accurate.
+    section {
+      padding: 90px 0;
+      scroll-margin-top: 75px;
+    }
+
+    .section-title {
+      text-align: center;
+      color: var(--accent);
+      font-size: 40px;
+      margin-bottom: 40px;
+    }
+
+    #about,
+    #education,
+    #projects {
+      background: var(--surface);
+    }
+
+    .about-text {
+      max-width: 850px;
+      margin: auto;
+      text-align: center;
+      color: var(--muted);
+      font-size: 17px;
+    }
+
+    /* SKILLS */
+
+    .skills {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 15px;
+    }
+
+    .skill {
+      padding: 10px 22px;
+      border: 1px solid var(--accent);
+      border-radius: 30px;
+      color: var(--accent);
+      transition: .3s;
+    }
+
+    .skill:hover {
+      background: var(--accent);
+      color: #07111f;
+      transform: translateY(-5px);
+    }
+
+    /* PROJECTS */
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 25px;
+    }
+
+    .project-card {
+      background: var(--card);
+      border: 1px solid rgba(85,230,210,.2);
+      border-radius: 20px;
+      overflow: hidden;
+      transition: .3s;
+    }
+
+    .project-card:hover {
+      transform: translateY(-7px);
+      box-shadow: 0 15px 30px rgba(0,0,0,.3);
+    }
+
+    .project-image {
+      min-height: 190px;
+      background: linear-gradient(135deg,#20505a,#101a31);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: var(--accent);
+      font-size: 25px;
+      font-weight: bold;
+    }
+
+    .project-content {
+      padding: 25px;
+    }
+
+    .project-content h3 {
+      color: var(--accent);
+      margin-bottom: 12px;
+    }
+
+    .project-content p {
+      color: var(--muted);
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 15px;
+    }
+
+    .tag {
+      border: 1px solid var(--accent);
+      color: var(--accent);
+      border-radius: 20px;
+      padding: 4px 12px;
+      font-size: 13px;
+    }
+
+    /* EDUCATION AND HOBBIES */
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    .info-card {
+      background: var(--card);
+      padding: 25px;
+      border-radius: 18px;
+      border: 1px solid rgba(85,230,210,.2);
+    }
+
+    .info-card h3 {
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+
+    .info-card p {
+      color: var(--muted);
+    }
+
+    .hobbies-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .hobby-icon {
+      font-size: 30px;
+      margin-bottom: 10px;
+    }
+
+    /* CONTACT */
+
+    #contact {
+      text-align: center;
+    }
+
+    #contact p {
+      color: var(--muted);
+    }
+
+    footer {
+      background: var(--surface);
+      text-align: center;
+      padding: 25px;
+      color: var(--muted);
+    }
+
+    /* RESPONSIVE */
+
+    @media(max-width: 760px) {
+      .menu-toggle {
+        display: block;
+      }
+
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 75px;
+        left: 0;
+        width: 100%;
+        background: var(--surface);
+        padding: 20px 5%;
+        flex-direction: column;
+      }
+
+      .nav-links.open {
+        display: flex;
+      }
+
+      .hero-content {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+
+      .profile {
+        width: 190px;
+        height: 280px;
+      }
+
+      .projects-grid,
+      .info-grid,
+      .hobbies-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .section-title {
+        font-size: 32px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+
+  <header>
+    <nav class="container">
+      <a href="#home" class="logo">Hussain Raza.</a>
+
+      <button class="menu-toggle" id="menuToggle">
+        ☰
+      </button>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#hobbies">Hobbies</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- HOME -->
+
+  <section class="hero" id="home">
+    <div class="container hero-content">
+
+      <div>
+        <p>Hello, I'm</p>
+
+        <h1>
+          <span>Syed Hussain Raza Rizvi</span>
+        </h1>
+
+        <p>
+          Aspiring AI Designer and Web Developer.
+          I am passionate about technology, creativity,
+          fitness, boxing and pets.
+        </p>
+
+        <a href="#about" class="btn">
+          Explore My Portfolio
+        </a>
+      </div>
+
+      <div class="profile">
+        Add Your Profile Photo Here
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+
+  <section id="about">
+    <div class="container">
+
+      <h2 class="section-title">About Me</h2>
+
+      <p class="about-text">
+        My name is Syed Hussain Raza Rizvi.
+        I am a student and aspiring AI & Web Designer.
+        I have learned HTML, CSS and JavaScript.
+        I enjoy learning new technologies and improving
+        my creative skills. I am also a pet lover,
+        bodybuilder and boxing enthusiast.
+      </p>
+
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+
+  <section id="skills">
+    <div class="container">
+
+      <h2 class="section-title">My Skills</h2>
+
+      <div class="skills">
+        <span class="skill">HTML</span>
+        <span class="skill">CSS</span>
+        <span class="skill">JavaScript</span>
+        <span class="skill">AI Design</span>
+        <span class="skill">Creative Thinking</span>
+        <span class="skill">Pet Care</span>
+        <span class="skill">Fitness</span>
+        <span class="skill">Boxing</span>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+
+  <section id="projects">
+    <div class="container">
+
+      <h2 class="section-title">My Projects</h2>
+
+      <div class="projects-grid">
+
+        <div class="project-card">
+
+          <div class="project-image">
+            SoleX Shoes
+          </div>
+
+          <div class="project-content">
+
+            <h3>SoleX – Shoes Portfolio</h3>
+
+            <p>
+              A modern, responsive footwear website
+              concept featuring a premium hero section,
+              featured shoe collection, brand story
+              and contact form.
+            </p>
+
+            <div class="tags">
+              <span class="tag">HTML</span>
+              <span class="tag">CSS</span>
+              <span class="tag">Responsive Design</span>
+              <span class="tag">UI Design</span>
+            </div>
+
+          </div>
+        </div>
+
+        <div class="project-card">
+
+          <div class="project-image">
+            FLIP Login / Signup
+          </div>
+
+          <div class="project-content">
+
+            <h3>Flip Card Login & Signup</h3>
+
+            <p>
+              An interactive login and signup interface
+              with a flipping card effect, form validation
+              and demo-only feedback messages.
+            </p>
+
+            <div class="tags">
+              <span class="tag">HTML</span>
+              <span class="tag">CSS</span>
+              <span class="tag">JavaScript</span>
+              <span class="tag">Form Validation</span>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- EDUCATION -->
+
+  <section id="education">
+    <div class="container">
+
+      <h2 class="section-title">My Education</h2>
+
+      <div class="info-grid">
+
+        <div class="info-card">
+          <h3>Garrison</h3>
+          <p>
+            Completed my education from Prep to
+            Matriculation from FBISE Garrison School.
+          </p>
+        </div>
+
+        <div class="info-card">
+          <h3>First Year</h3>
+          <p>
+            Currently studying in First Year
+            from Brewery Degree College.
+          </p>
+        </div>
+
+        <div class="info-card" style="grid-column:1/-1">
+          <h3>Future Goals</h3>
+          <p>
+            Improving my skills in web development,
+            artificial intelligence and digital design.
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- HOBBIES -->
+
+  <section id="hobbies">
+    <div class="container">
+
+      <h2 class="section-title">My Hobbies</h2>
+
+      <div class="hobbies-grid">
+
+        <div class="info-card">
+          <div class="hobby-icon">🐾</div>
+          <h3>Pet Lover</h3>
+          <p>
+            I love animals and enjoy taking care of pets.
+          </p>
+        </div>
+
+        <div class="info-card">
+          <div class="hobby-icon">💪</div>
+          <h3>Bodybuilding</h3>
+          <p>
+            Fitness and bodybuilding are among
+            my favourite interests.
+          </p>
+        </div>
+
+        <div class="info-card">
+          <div class="hobby-icon">🥊</div>
+          <h3>Boxing</h3>
+          <p>
+            I enjoy boxing and developing
+            discipline and confidence.
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+
+  <section id="contact">
+    <div class="container">
+
+      <h2 class="section-title">Contact Me</h2>
+
+      <p>
+        Thank you for visiting my portfolio!
+        Let's connect and share creative ideas.
+      </p>
+
+      <a href="mailto:your-email@example.com" class="btn">
+        Email Me
+      </a>
+
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+
+  <footer>
+    © 2026 Syed Hussain Raza Rizvi.
+    All Rights Reserved.
+  </footer>
+
+  <!-- JAVASCRIPT -->
+
+  <script>
+    const menuToggle =
+      document.getElementById("menuToggle");
+
+    const navLinks =
+      document.getElementById("navLinks");
+
+    menuToggle.addEventListener("click", () => {
+
+      const isOpen =
+        navLinks.classList.toggle("open");
+
+      menuToggle.setAttribute(
+        "aria-expanded",
+        String(isOpen)
+      );
+
+    });
+
+    navLinks.querySelectorAll("a").forEach(link => {
+
+      link.addEventListener("click", () => {
+
+        navLinks.classList.remove("open");
+
+        menuToggle.setAttribute(
+          "aria-expanded",
+          "false"
+        );
+
+      });
+
+    });
+  </script>
+
+</body>
+</html>
